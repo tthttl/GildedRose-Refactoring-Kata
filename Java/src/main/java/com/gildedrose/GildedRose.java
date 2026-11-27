@@ -34,49 +34,41 @@ class GildedRose {
     }
 
     private void updateQuality(int i) {
+        if (isSulfuras(i)) {
+            return;
+        }
 
-        if (!isBrie(i) && !isBackstagePass(i)) {
-            if (isQualityHigherThanMinimum(i)) {
-                if (!isSulfuras(i)) {
-                    decreaseQualityByOne(i);
-                }
-            }
-        } else {
-            if (isQualityLowerThanMax(i)) {
+        if (isBrie(i)) {
+            if (isItemExpired(i)) {
                 increaseQualityByOne(i);
+            }
+            increaseQualityByOne(i);
+        }
 
-                if (isBackstagePass(i)) {
-                    if (shouldIncreaseQualityByTwo(i)) {
-                        if (isQualityLowerThanMax(i)) {
-                            increaseQualityByOne(i);
-                        }
-                    }
+        if (isBackstagePass(i)) {
+            increaseQualityByOne(i);
 
-                    if (shouldIncreaseQualityByThree(i)) {
-                        if (isQualityLowerThanMax(i)) {
-                            increaseQualityByOne(i);
-                        }
-                    }
-                }
+            if (shouldIncreaseQualityByTwo(i)) {
+                increaseQualityByOne(i);
+            }
+
+            if (shouldIncreaseQualityByThree(i)) {
+                increaseQualityByOne(i);
+            }
+
+            if (isItemExpired(i)) {
+                decreaseQualityToZero(i);
             }
         }
 
-        if (isItemExpired(i)) {
-            if (isBrie(i)) {
-                if (isQualityLowerThanMax(i)) {
-                    increaseQualityByOne(i);
-                }
-            }
+        if (!isBrie(i) && !isBackstagePass(i)) {
+            decreaseQualityByOne(i);
+        }
 
+        if (isItemExpired(i)) {
             if (!isBrie(i)) {
                 if (!isBackstagePass(i)) {
-                    if (isQualityHigherThanMinimum(i)) {
-                        if (!isSulfuras(i)) {
-                            decreaseQualityByOne(i);
-                        }
-                    }
-                } else {
-                    decreaseQualityToZero(i);
+                    decreaseQualityByOne(i);
                 }
             }
         }
@@ -109,7 +101,9 @@ class GildedRose {
     }
 
     private void increaseQualityByOne(int i) {
-        items[i].quality = items[i].quality + NOMRAL_QUALITY_CHANGE;
+        if (isQualityLowerThanMax(i)) {
+            items[i].quality = items[i].quality + NOMRAL_QUALITY_CHANGE;
+        }
     }
 
     private boolean isQualityLowerThanMax(int i) {
@@ -117,7 +111,10 @@ class GildedRose {
     }
 
     private void decreaseQualityByOne(int i) {
-        items[i].quality = items[i].quality - NOMRAL_QUALITY_CHANGE;
+        if (isQualityHigherThanMinimum(i)) {
+            items[i].quality = items[i].quality - NOMRAL_QUALITY_CHANGE;
+        }
+
     }
 
     private boolean isSulfuras(int i) {
