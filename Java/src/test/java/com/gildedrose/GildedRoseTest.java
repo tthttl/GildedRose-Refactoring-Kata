@@ -109,7 +109,7 @@ class GildedRoseTest {
     @ParameterizedTest
     @MethodSource("conjuredItems")
     void timePassesForConjuredItems(String name, int sellIn, int quality, int expectedSellIn, int expectedQuality) {
-        // testItem(name, sellIn, quality, expectedSellIn, expectedQuality);
+        testItem(name, sellIn, quality, expectedSellIn, expectedQuality);
     }
 
 }

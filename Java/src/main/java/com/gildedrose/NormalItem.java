@@ -24,13 +24,7 @@ public class NormalItem implements Updateable {
     }
 
     private void decreaseQualityByOne(Item item) {
-        if (isQualityHigherThanMinimum(item)) {
-            item.quality = item.quality - NOMRAL_QUALITY_CHANGE;
-        }
-    }
-
-    private boolean isQualityHigherThanMinimum(Item item) {
-        return item.quality > MIN_QUALITY;
+        item.quality = Math.max(MIN_QUALITY, item.quality - NOMRAL_QUALITY_CHANGE);
     }
 
 }
