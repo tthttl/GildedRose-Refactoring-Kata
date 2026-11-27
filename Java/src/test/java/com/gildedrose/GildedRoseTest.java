@@ -14,7 +14,7 @@ class GildedRoseTest {
     void testItem(String name, int sellIn, int quality, int expectedSellIn, int expectedQuality) {
         GildedRose app = new GildedRose(new Item[] { new Item(name, sellIn, quality) });
 
-        app.updateQuality();
+        app.passTimeForItem();
 
         assertEquals(expectedSellIn, app.items[0].sellIn);
         assertEquals(expectedQuality, app.items[0].quality);
