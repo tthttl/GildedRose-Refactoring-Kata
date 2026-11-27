@@ -3,9 +3,6 @@ package com.gildedrose;
 import java.util.Arrays;
 
 class GildedRose {
-    private static final int BACKSTAGEPASS_INCREASE_LIMIT_2 = 10;
-    private static final int BACKSTAGE_PASS_INCREASE_LIMIT_3 = 5;
-    private static final int MAX_QUALITY = 50;
     private static final String SULFURAS_HAND_OF_RAGNAROS = "Sulfuras, Hand of Ragnaros";
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
@@ -21,11 +18,12 @@ class GildedRose {
 
     public void passTimeForItem() {
 
-        /*
-         * item = Arrays.stream(item).map(item -> switch (item.name) {
-         * default -> item;
-         * }).toArray(Item[]::new);
-         */
+        items = Arrays.stream(items).map(item -> switch (item.name) {
+            case SULFURAS_HAND_OF_RAGNAROS -> new Sulfuras(item);
+            case AGED_BRIE -> new AgedBrie(item);
+            case BACKSTAGE_PASS -> new BackStagePass(item);
+            default -> item;
+        }).toArray(Item[]::new);
 
         for (Item item : this.items) {
             decreaseSellIn(item);
@@ -39,12 +37,10 @@ class GildedRose {
         }
 
         if (isBrie(item)) {
-            updateBrieQuality(item);
             return;
         }
 
         if (isBackstagePass(item)) {
-            updateBackstagePassQuality(item);
             return;
         }
 
@@ -59,31 +55,8 @@ class GildedRose {
         }
     }
 
-    private void updateBackstagePassQuality(Item item) {
-        increaseQualityByOne(item);
-
-        if (shouldIncreaseQualityByTwo(item)) {
-            increaseQualityByOne(item);
-        }
-
-        if (shouldIncreaseQualityByThree(item)) {
-            increaseQualityByOne(item);
-        }
-
-        if (isItemExpired(item)) {
-            decreaseQualityToZero(item);
-        }
-    }
-
-    private void updateBrieQuality(Item item) {
-        if (isItemExpired(item)) {
-            increaseQualityByOne(item);
-        }
-        increaseQualityByOne(item);
-    }
-
     private void decreaseSellIn(Item item) {
-        if (!isSulfuras(item)) {
+        if (!isSulfuras(item) && !isBrie(item) && !isBackstagePass(item)) {
             item.sellIn = item.sellIn - NOMRAL_DEGRADATION;
         }
     }
@@ -92,30 +65,8 @@ class GildedRose {
         return item.sellIn < MIN_SELL_IN;
     }
 
-    private boolean shouldIncreaseQualityByThree(Item item) {
-        return item.sellIn < BACKSTAGE_PASS_INCREASE_LIMIT_3;
-    }
-
-    private boolean shouldIncreaseQualityByTwo(Item item) {
-        return item.sellIn < BACKSTAGEPASS_INCREASE_LIMIT_2;
-    }
-
     private boolean isBackstagePass(Item item) {
         return item.name.equals(BACKSTAGE_PASS);
-    }
-
-    private void decreaseQualityToZero(Item item) {
-        item.quality = item.quality - item.quality;
-    }
-
-    private void increaseQualityByOne(Item item) {
-        if (isQualityLowerThanMax(item)) {
-            item.quality = item.quality + NOMRAL_QUALITY_CHANGE;
-        }
-    }
-
-    private boolean isQualityLowerThanMax(Item item) {
-        return item.quality < MAX_QUALITY;
     }
 
     private void decreaseQualityByOne(Item item) {
