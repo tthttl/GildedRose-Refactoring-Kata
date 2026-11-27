@@ -72,7 +72,7 @@ class GildedRoseTest {
     }
 
     static Stream<Arguments> conjuredItems() {
-        String name = "Conjured Mana Cake";
+        String name = "Conjured";
         return Stream.of(
                 arguments(name, 3, 10, 2, 8),
                 arguments(name, 2, 8, 1, 6),
