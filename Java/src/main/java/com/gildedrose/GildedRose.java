@@ -39,39 +39,47 @@ class GildedRose {
         }
 
         if (isBrie(i)) {
-            if (isItemExpired(i)) {
-                increaseQualityByOne(i);
-            }
-            increaseQualityByOne(i);
+            updateBrieQuality(i);
+            return;
         }
 
         if (isBackstagePass(i)) {
-            increaseQualityByOne(i);
-
-            if (shouldIncreaseQualityByTwo(i)) {
-                increaseQualityByOne(i);
-            }
-
-            if (shouldIncreaseQualityByThree(i)) {
-                increaseQualityByOne(i);
-            }
-
-            if (isItemExpired(i)) {
-                decreaseQualityToZero(i);
-            }
+            updateBackstagePassQuality(i);
+            return;
         }
 
-        if (!isBrie(i) && !isBackstagePass(i)) {
+        updateNormalItemQuality(i);
+    }
+
+    private void updateNormalItemQuality(int i) {
+        decreaseQualityByOne(i);
+
+        if (isItemExpired(i)) {
             decreaseQualityByOne(i);
+        }
+    }
+
+    private void updateBackstagePassQuality(int i) {
+        increaseQualityByOne(i);
+
+        if (shouldIncreaseQualityByTwo(i)) {
+            increaseQualityByOne(i);
+        }
+
+        if (shouldIncreaseQualityByThree(i)) {
+            increaseQualityByOne(i);
         }
 
         if (isItemExpired(i)) {
-            if (!isBrie(i)) {
-                if (!isBackstagePass(i)) {
-                    decreaseQualityByOne(i);
-                }
-            }
+            decreaseQualityToZero(i);
         }
+    }
+
+    private void updateBrieQuality(int i) {
+        if (isItemExpired(i)) {
+            increaseQualityByOne(i);
+        }
+        increaseQualityByOne(i);
     }
 
     private void decreaseSellIn(int i) {
