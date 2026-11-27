@@ -1,37 +1,36 @@
 package com.gildedrose;
 
-public class AgedBrie extends Item implements Updateable, Degradable {
-    public AgedBrie(Item item) {
-        super(item.name, item.sellIn, item.quality);
-        degrade();
-        update();
-    }
+public class AgedBrie implements Updateable {
 
     @Override
-    public void update() {
-        if (isItemExpired()) {
-            increaseQualityByOne();
+    public void update(Item item) {
+        decreaseSellIn(item);
+        updateQuality(item);
+    }
+
+    private void updateQuality(Item item) {
+        if (isItemExpired(item)) {
+            increaseQualityByOne(item);
         }
-        increaseQualityByOne();
+        increaseQualityByOne(item);
     }
 
-    @Override
-    public void degrade() {
-        sellIn--;
+    public void decreaseSellIn(Item item) {
+        item.sellIn--;
     }
 
-    private boolean isItemExpired() {
-        return sellIn < MIN_SELL_IN;
+    private boolean isItemExpired(Item item) {
+        return item.sellIn < MIN_SELL_IN;
     }
 
-    private void increaseQualityByOne() {
-        if (isQualityLowerThanMax()) {
-            quality = quality + NOMRAL_QUALITY_CHANGE;
+    private void increaseQualityByOne(Item item) {
+        if (isQualityLowerThanMax(item)) {
+            item.quality = item.quality + NOMRAL_QUALITY_CHANGE;
         }
     }
 
-    private boolean isQualityLowerThanMax() {
-        return quality < MAX_QUALITY;
+    private boolean isQualityLowerThanMax(Item item) {
+        return item.quality < MAX_QUALITY;
     }
 
 }

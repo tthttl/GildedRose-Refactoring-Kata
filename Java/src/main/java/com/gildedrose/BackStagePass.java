@@ -1,62 +1,60 @@
 package com.gildedrose;
 
-public class BackStagePass extends Item implements Updateable, Degradable {
+public class BackStagePass implements Updateable {
 
     private static final int BACKSTAGEPASS_INCREASE_LIMIT_2 = 10;
     private static final int BACKSTAGE_PASS_INCREASE_LIMIT_3 = 5;
 
-    public BackStagePass(Item item) {
-        super(item.name, item.sellIn, item.quality);
-        degrade();
-        update();
-    }
-
     @Override
-    public void degrade() {
-        sellIn--;
+    public void update(Item item) {
+        decreaseSellIn(item);
+        updateQuality(item);
     }
 
-    @Override
-    public void update() {
-        increaseQualityByOne();
+    private void decreaseSellIn(Item item) {
+        item.sellIn--;
+    }
 
-        if (shouldIncreaseQualityByTwo()) {
-            increaseQualityByOne();
+    private void updateQuality(Item item) {
+        increaseQualityByOne(item);
+
+        if (shouldIncreaseQualityByTwo(item)) {
+            increaseQualityByOne(item);
         }
 
-        if (shouldIncreaseQualityByThree()) {
-            increaseQualityByOne();
+        if (shouldIncreaseQualityByThree(item)) {
+            increaseQualityByOne(item);
         }
 
-        if (isItemExpired()) {
-            decreaseQualityToZero();
-        }
-    }
-
-    private boolean shouldIncreaseQualityByThree() {
-        return sellIn < BACKSTAGE_PASS_INCREASE_LIMIT_3;
-    }
-
-    private boolean shouldIncreaseQualityByTwo() {
-        return sellIn < BACKSTAGEPASS_INCREASE_LIMIT_2;
-    }
-
-    private void increaseQualityByOne() {
-        if (isQualityLowerThanMax()) {
-            quality = quality + NOMRAL_QUALITY_CHANGE;
+        if (isItemExpired(item)) {
+            decreaseQualityToZero(item);
         }
     }
 
-    private boolean isItemExpired() {
-        return sellIn < MIN_SELL_IN;
+    private boolean shouldIncreaseQualityByThree(Item item) {
+        return item.sellIn < BACKSTAGE_PASS_INCREASE_LIMIT_3;
     }
 
-    private boolean isQualityLowerThanMax() {
-        return quality < MAX_QUALITY;
+    private boolean shouldIncreaseQualityByTwo(Item item) {
+        return item.sellIn < BACKSTAGEPASS_INCREASE_LIMIT_2;
     }
 
-    private void decreaseQualityToZero() {
-        quality = 0;
+    private void increaseQualityByOne(Item item) {
+        if (isQualityLowerThanMax(item)) {
+            item.quality = item.quality + NOMRAL_QUALITY_CHANGE;
+        }
+    }
+
+    private boolean isItemExpired(Item item) {
+        return item.sellIn < MIN_SELL_IN;
+    }
+
+    private boolean isQualityLowerThanMax(Item item) {
+        return item.quality < MAX_QUALITY;
+    }
+
+    private void decreaseQualityToZero(Item item) {
+        item.quality = 0;
     }
 
 }

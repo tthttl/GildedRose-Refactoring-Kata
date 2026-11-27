@@ -1,38 +1,36 @@
 package com.gildedrose;
 
-public class NormalItem extends Item implements Updateable, Degradable {
-
-    public NormalItem(Item item) {
-        super(item.name, item.sellIn, item.quality);
-        degrade();
-        update();
-    }
+public class NormalItem implements Updateable {
 
     @Override
-    public void degrade() {
-        sellIn--;
+    public void update(Item item) {
+        decreaseSellIn(item);
+        updateQuality(item);
     }
 
-    @Override
-    public void update() {
-        decreaseQualityByOne();
-        if (isItemExpired()) {
-            decreaseQualityByOne();
+    private void decreaseSellIn(Item item) {
+        item.sellIn--;
+    }
+
+    private void updateQuality(Item item) {
+        decreaseQualityByOne(item);
+        if (isItemExpired(item)) {
+            decreaseQualityByOne(item);
         }
     }
 
-    private boolean isItemExpired() {
-        return sellIn < MIN_SELL_IN;
+    private boolean isItemExpired(Item item) {
+        return item.sellIn < MIN_SELL_IN;
     }
 
-    private void decreaseQualityByOne() {
-        if (isQualityHigherThanMinimum()) {
-            quality = quality - NOMRAL_QUALITY_CHANGE;
+    private void decreaseQualityByOne(Item item) {
+        if (isQualityHigherThanMinimum(item)) {
+            item.quality = item.quality - NOMRAL_QUALITY_CHANGE;
         }
     }
 
-    private boolean isQualityHigherThanMinimum() {
-        return quality > MIN_QUALITY;
+    private boolean isQualityHigherThanMinimum(Item item) {
+        return item.quality > MIN_QUALITY;
     }
 
 }

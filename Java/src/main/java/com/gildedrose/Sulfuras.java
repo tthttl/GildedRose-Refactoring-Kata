@@ -1,8 +1,10 @@
 package com.gildedrose;
 
-public class Sulfuras extends Item {
+public class Sulfuras implements Updateable {
 
-    public Sulfuras(Item item) {
-        super(item.name, item.sellIn, item.quality);
+    @Override
+    public void update(Item item) {
+        // noop
     }
+
 }

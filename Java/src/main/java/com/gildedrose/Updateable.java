@@ -7,6 +7,6 @@ public interface Updateable {
     int NOMRAL_QUALITY_CHANGE = 1;
     int MIN_SELL_IN = 0;
 
-    void update();
+    void update(Item item);
 
 }
