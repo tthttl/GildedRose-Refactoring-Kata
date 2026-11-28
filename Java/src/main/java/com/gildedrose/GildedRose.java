@@ -2,8 +2,8 @@ package com.gildedrose;
 
 class GildedRose {
     private static final int SELL_IN_CHANGE = 1;
-    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_2 = 11;
-    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_3 = 6;
+    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_2 = 10;
+    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_3 = 5;
     private static final int MAX_QUALITY = 50;
     private static final int NORMAL_QUALITY_CHANGE = 1;
     private static final int MIN_QUALITY = 0;
@@ -17,56 +17,65 @@ class GildedRose {
         this.items = items;
     }
 
-    public void updateQuality() {
+    public void passTimeForItem() {
+
         for (Item item : items) {
-            if (!isBrie(item)
-                    && !isBackstagePass(item)) {
-                if (isQualityDecreasable(item)) {
-                    if (!isSulfuras(item)) {
-                        decreaseQuality(item);
+
+            updateSellIn(item);
+            updateQuality(item);
+        }
+    }
+
+    private void updateQuality(Item item) {
+        if (!isBrie(item)
+                && !isBackstagePass(item)) {
+            if (isQualityDecreasable(item)) {
+                if (!isSulfuras(item)) {
+                    decreaseQuality(item);
+                }
+            }
+        } else {
+            if (isQualityIncreasable(item)) {
+                increaseQuality(item);
+
+                if (isBackstagePass(item)) {
+                    if (shouldQualityIncreaseByTwo(item)) {
+                        if (isQualityIncreasable(item)) {
+                            increaseQuality(item);
+                        }
                     }
+
+                    if (shouldQualityIncreaseByThree(item)) {
+                        if (isQualityIncreasable(item)) {
+                            increaseQuality(item);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (isExpired(item)) {
+            if (!isBrie(item)) {
+                if (!isBackstagePass(item)) {
+                    if (isQualityDecreasable(item)) {
+                        if (!isSulfuras(item)) {
+                            decreaseQuality(item);
+                        }
+                    }
+                } else {
+                    decreaseQualityToZero(item);
                 }
             } else {
                 if (isQualityIncreasable(item)) {
                     increaseQuality(item);
-
-                    if (isBackstagePass(item)) {
-                        if (shouldQualityIncreaseByTwo(item)) {
-                            if (isQualityIncreasable(item)) {
-                                increaseQuality(item);
-                            }
-                        }
-
-                        if (shouldQualityIncreaseByThree(item)) {
-                            if (isQualityIncreasable(item)) {
-                                increaseQuality(item);
-                            }
-                        }
-                    }
                 }
             }
+        }
+    }
 
-            if (!isSulfuras(item)) {
-                decreaseSellIn(item);
-            }
-
-            if (isExpired(item)) {
-                if (!isBrie(item)) {
-                    if (!isBackstagePass(item)) {
-                        if (isQualityDecreasable(item)) {
-                            if (!isSulfuras(item)) {
-                                decreaseQuality(item);
-                            }
-                        }
-                    } else {
-                        decreaseQualityToZero(item);
-                    }
-                } else {
-                    if (isQualityIncreasable(item)) {
-                        increaseQuality(item);
-                    }
-                }
-            }
+    private void updateSellIn(Item item) {
+        if (!isSulfuras(item)) {
+            decreaseSellIn(item);
         }
     }
 
