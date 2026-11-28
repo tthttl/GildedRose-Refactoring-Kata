@@ -4,13 +4,6 @@ import java.util.Arrays;
 import java.util.Map;
 
 class GildedRose {
-    private static final int SELL_IN_CHANGE = 1;
-    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_2 = 10;
-    private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_3 = 5;
-    private static final int MAX_QUALITY = 50;
-    private static final int NORMAL_QUALITY_CHANGE = 1;
-    private static final int MIN_QUALITY = 0;
-    private static final int MIN_SELL_IN = 0;
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String AGED_BRIE = "Aged Brie";
@@ -26,68 +19,7 @@ class GildedRose {
     }
 
     public void passTimeForItem() {
-
-        Arrays.stream(items).filter(item -> updaterStrategy.containsKey(item.name))
-                .forEach(item -> updaterStrategy.get(item.name).update(item));
-
-        for (Item item : items) {
-            updateSellIn(item);
-            updateQuality(item);
-        }
+        Arrays.stream(items).forEach(item -> updaterStrategy.getOrDefault(item.name, new NormalItem()).update(item));
     }
 
-    private void updateQuality(Item item) {
-        if (isSulfuras(item)) {
-            return;
-        }
-
-        if (isBrie(item)) {
-            return;
-        }
-
-        if (isBackstagePass(item)) {
-            return;
-        }
-
-        updateNormalItem(item);
-    }
-
-    private void updateSellIn(Item item) {
-        if (!isSulfuras(item) && !isBrie(item) && !isBackstagePass(item)) {
-            decreaseSellIn(item);
-        }
-    }
-
-    private void updateNormalItem(Item item) {
-        decreaseQuality(item);
-        if (isExpired(item)) {
-            decreaseQuality(item);
-        }
-    }
-
-    private boolean isExpired(Item item) {
-        return item.sellIn < MIN_SELL_IN;
-    }
-
-    private void decreaseSellIn(Item item) {
-        item.sellIn = item.sellIn - SELL_IN_CHANGE;
-    }
-
-    private void decreaseQuality(Item item) {
-
-        item.quality = Math.max(MIN_QUALITY, item.quality - NORMAL_QUALITY_CHANGE);
-
-    }
-
-    private boolean isSulfuras(Item item) {
-        return item.name.equals(SULFURAS);
-    }
-
-    private boolean isBackstagePass(Item item) {
-        return item.name.equals(BACKSTAGE_PASS);
-    }
-
-    private boolean isBrie(Item item) {
-        return item.name.equals(AGED_BRIE);
-    }
 }
