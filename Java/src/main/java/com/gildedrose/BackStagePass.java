@@ -12,19 +12,12 @@ public class BackStagePass implements Updater {
     }
 
     private void updateBackstagePass(Item item) {
-        increaseQuality(item);
-
-        if (shouldDoubleQuality(item)) {
-            increaseQuality(item);
-        }
-
-        if (shouldTripleQuality(item)) {
-            increaseQuality(item);
-        }
-
         if (isExpired(item)) {
             decreaseQualityToZero(item);
+        } else {
+            increaseQualityBy(item, getQualityChangeAmount(item));
         }
+
     }
 
     private void decreaseQualityToZero(Item item) {
@@ -39,10 +32,18 @@ public class BackStagePass implements Updater {
         return item.sellIn < BACKSTAGE_PRICE_DOUBLE_LIMIT;
     }
 
-    private void increaseQuality(Item item) {
-        if (isQualityIncreasable(item)) {
-            item.quality = item.quality + NORMAL_QUALITY_CHANGE_AMOUNT;
+    private void increaseQualityBy(Item item, int amount) {
+        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
+    }
+
+    private int getQualityChangeAmount(Item item) {
+        if (shouldTripleQuality(item)) {
+            return 3;
         }
+        if (shouldDoubleQuality(item)) {
+            return 2;
+        }
+        return 1;
     }
 
 }
