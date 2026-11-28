@@ -11,7 +11,7 @@
 | 6 | **Pull Up / Move Method (`decreaseSellIn` before `updateQuality`)** | Temporal Coupling & Split Phase | ✅ |
 | 7 | **Consolidate Duplicated Conditionals** | Duplicated Boundary Checks (`< 50`, `> 0`) | ✅ |
 | 8 | **Cleanup (`Math.max`)** | Verbose / Cumulative Quality Checks | ✅ |
-| 9 | **Replace Nested Conditional with Guard Clause (`Sulfuras`)** | Deeply Nested Conditionals / Special Case |  |
+| 9 | **Replace Nested Conditional with Guard Clause (`Sulfuras`)** | Deeply Nested Conditionals / Special Case | ✅ |
 | 10 | **Extract `Aged Brie` Branch** | Interleaved Item-Type Logic | |
 | 11 | **Extract `Backstage Pass` Branch** | Interleaved Item-Type Logic |  |
 | 12 | **Replace Conditional with Strategy Pattern** | Switch / Type-Dispatch Proliferation | |

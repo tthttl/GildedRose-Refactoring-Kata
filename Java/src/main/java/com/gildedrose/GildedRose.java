@@ -51,34 +51,17 @@ class GildedRose {
     }
 
     private void updateBackstagePass(Item item) {
-        increaseQuality(item);
-
-        if (isBackstagePass(item)) {
-            if (shouldQualityIncreaseByTwo(item)) {
-
-                increaseQuality(item);
-
-            }
-
-            if (shouldQualityIncreaseByThree(item)) {
-
-                increaseQuality(item);
-
-            }
-        }
-
         if (isExpired(item)) {
             decreaseQualityToZero(item);
+        } else {
+            increaseQualityBy(item, calculateAmount(item));
         }
     }
 
     private void updateNormalItem(Item item) {
         decreaseQuality(item);
-
         if (isExpired(item)) {
-
             decreaseQuality(item);
-
         }
     }
 
@@ -110,6 +93,22 @@ class GildedRose {
 
     private void increaseQuality(Item item) {
         item.quality = Math.min(MAX_QUALITY, item.quality + NORMAL_QUALITY_CHANGE);
+
+    }
+
+    private void increaseQualityBy(Item item, int amount) {
+        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
+
+    }
+
+    private int calculateAmount(Item item) {
+        if (shouldQualityIncreaseByThree(item)) {
+            return 3;
+        }
+        if (shouldQualityIncreaseByTwo(item)) {
+            return 2;
+        }
+        return 1;
 
     }
 
