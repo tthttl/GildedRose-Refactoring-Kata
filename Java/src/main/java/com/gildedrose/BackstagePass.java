@@ -25,7 +25,7 @@ public class BackstagePass implements Updater {
 
     private int calculateAmount(Item item) {
         if (shouldQualityIncreaseByThree(item)) {
-            return 3;
+            return 3; // not really a magic number :)
         }
         if (shouldQualityIncreaseByTwo(item)) {
             return 2;
