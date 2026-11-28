@@ -72,7 +72,7 @@ class GildedRoseTest {
     }
 
     static Stream<Arguments> conjuredItems() {
-        String name = "Conjured Mana Cake";
+        String name = "Conjured";
         return Stream.of(
                 arguments(name, 3, 10, 2, 8),
                 arguments(name, 2, 8, 1, 6),
@@ -109,7 +109,7 @@ class GildedRoseTest {
     @ParameterizedTest
     @MethodSource("conjuredItems")
     void timePassesForConjuredItems(String name, int sellIn, int quality, int expectedSellIn, int expectedQuality) {
-        // testItem(name, sellIn, quality, expectedSellIn, expectedQuality);
+        testItem(name, sellIn, quality, expectedSellIn, expectedQuality);
     }
 
 }

@@ -14,8 +14,8 @@
 | 9 | **Replace Nested Conditional with Guard Clause (`Sulfuras`)** | Deeply Nested Conditionals / Special Case | ✅ |
 | 10 | **Extract `Aged Brie` Branch** | Interleaved Item-Type Logic | ✅|
 | 11 | **Extract `Backstage Pass` Branch** | Interleaved Item-Type Logic | ✅ |
-| 12 | **Replace Conditional with Strategy Pattern** | Switch / Type-Dispatch Proliferation | |
-| 13 | **Add Change (`ConjuredItem`)** | Open-Closed Principle Verification |  |
+| 12 | **Replace Conditional with Strategy Pattern** | Switch / Type-Dispatch Proliferation | ✅ |
+| 13 | **Add Change (`ConjuredItem`)** | Open-Closed Principle Verification | ✅  |
 | 14 | **Cleanup (`Math.max`)** | Verbose / Cumulative Quality Checks |  |
 
 ---
