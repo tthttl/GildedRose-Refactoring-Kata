@@ -1,10 +1,13 @@
 package com.gildedrose;
 
+import java.util.Arrays;
+import java.util.Map;
+
 class GildedRose {
     private static final int NORMAL_QUALITY_CHANGE_AMOUNT = 1;
-    private static final int SELL_IN_CHANGE_AMOUNT = 1;
     private static final int BACKSTAGE_PRICE_TRIPLE_LIMIT = 5;
     private static final int BACKSTAGE_PRICE_DOUBLE_LIMIT = 10;
+    private static final int SELL_IN_CHANGE_AMOUNT = 1;
     private static final int MIN_QUALITY = 0;
     private static final int MIN_SELL_IN = 0;
     private static final int MAX_QUALITY = 50;
@@ -13,49 +16,52 @@ class GildedRose {
     private static final String AGED_BRIE = "Aged Brie";
     Item[] items;
 
+    Map<String, Updater> updaterStrategy = Map.of(
+            SULFURAS, new Sulfuras(),
+            AGED_BRIE, new AgedBrie(),
+            BACKSTAGE_PASS, new BackStagePass());
+
     public GildedRose(Item[] items) {
         this.items = items;
     }
 
     public void passTimeForItem() {
-        for (Item item : items) {
-            updateSellIn(item);
-            updateQuality(item);
-        }
+
+        Arrays.stream(items).forEach(item -> updaterStrategy.getOrDefault(item.name, new NormalItem()).update(item));
+
     }
 
     private void updateQuality(Item item) {
+
         if (isSulfuras(item)) {
             return;
         }
 
         if (isBrie(item)) {
-            increaseQuality(item);
-            if (isExpired(item)) {
-                increaseQuality(item);
-            }
             return;
         }
 
         if (isBackstagePass(item)) {
-            increaseQuality(item);
-            if (isBackstagePass(item)) {
-                if (shouldDoubleQuality(item)) {
-                    increaseQuality(item);
-                }
-
-                if (shouldTripleQuality(item)) {
-                    increaseQuality(item);
-                }
-            }
-
-            if (isExpired(item)) {
-                decreaseQualityToZero(item);
-            }
             return;
         }
 
-        updateQualityForNormalItems(item);
+    }
+
+    private void updateBackstagePass(Item item) {
+        increaseQuality(item);
+        if (isBackstagePass(item)) {
+            if (shouldDoubleQuality(item)) {
+                increaseQuality(item);
+            }
+
+            if (shouldTripleQuality(item)) {
+                increaseQuality(item);
+            }
+        }
+
+        if (isExpired(item)) {
+            decreaseQualityToZero(item);
+        }
     }
 
     private void updateQualityForNormalItems(Item item) {
@@ -67,7 +73,7 @@ class GildedRose {
     }
 
     private void updateSellIn(Item item) {
-        if (!isSulfuras(item)) {
+        if (!isSulfuras(item) && !isBrie(item)) {
             decreaseSellIn(item);
         }
     }
