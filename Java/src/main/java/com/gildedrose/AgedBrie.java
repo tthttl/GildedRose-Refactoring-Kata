@@ -8,10 +8,6 @@ public class AgedBrie implements Updater {
         updateQuality(item);
     }
 
-    private int updateSellIn(Item item) {
-        return item.sellIn = item.sellIn - SELL_IN_CHANGE_AMOUNT;
-    }
-
     private void updateQuality(Item item) {
         increaseQuality(item);
         if (isExpired(item)) {
@@ -23,10 +19,6 @@ public class AgedBrie implements Updater {
         if (isQualityIncreasable(item)) {
             item.quality = item.quality + NORMAL_QUALITY_CHANGE_AMOUNT;
         }
-    }
-
-    private boolean isExpired(Item item) {
-        return item.sellIn < MIN_SELL_IN;
     }
 
     private boolean isQualityIncreasable(Item item) {

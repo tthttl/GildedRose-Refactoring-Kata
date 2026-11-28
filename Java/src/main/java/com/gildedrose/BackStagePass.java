@@ -31,14 +31,6 @@ public class BackStagePass implements Updater {
         item.quality = item.quality - item.quality;
     }
 
-    private boolean isExpired(Item item) {
-        return item.sellIn < MIN_SELL_IN;
-    }
-
-    private int updateSellIn(Item item) {
-        return item.sellIn = item.sellIn - SELL_IN_CHANGE_AMOUNT;
-    }
-
     private boolean shouldTripleQuality(Item item) {
         return item.sellIn < BACKSTAGE_PRICE_TRIPLE_LIMIT;
     }

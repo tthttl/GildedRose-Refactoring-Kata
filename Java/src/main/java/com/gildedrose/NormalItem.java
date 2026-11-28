@@ -16,14 +16,6 @@ public class NormalItem implements Updater {
         }
     }
 
-    private int updateSellIn(Item item) {
-        return item.sellIn = item.sellIn - SELL_IN_CHANGE_AMOUNT;
-    }
-
-    private boolean isExpired(Item item) {
-        return item.sellIn < MIN_SELL_IN;
-    }
-
     private void decreaseQuality(Item item) {
         if (isQualityDecreasable(item)) {
             item.quality = item.quality - NORMAL_QUALITY_CHANGE_AMOUNT;
