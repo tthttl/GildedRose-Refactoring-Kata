@@ -20,7 +20,6 @@ class GildedRose {
     public void passTimeForItem() {
 
         for (Item item : items) {
-
             updateSellIn(item);
             updateQuality(item);
         }
@@ -29,46 +28,46 @@ class GildedRose {
     private void updateQuality(Item item) {
         if (!isBrie(item)
                 && !isBackstagePass(item)) {
-            if (isQualityDecreasable(item)) {
-                if (!isSulfuras(item)) {
-                    decreaseQuality(item);
-                }
+
+            if (!isSulfuras(item)) {
+                decreaseQuality(item);
             }
+
         } else {
-            if (isQualityIncreasable(item)) {
-                increaseQuality(item);
 
-                if (isBackstagePass(item)) {
-                    if (shouldQualityIncreaseByTwo(item)) {
-                        if (isQualityIncreasable(item)) {
-                            increaseQuality(item);
-                        }
-                    }
+            increaseQuality(item);
 
-                    if (shouldQualityIncreaseByThree(item)) {
-                        if (isQualityIncreasable(item)) {
-                            increaseQuality(item);
-                        }
-                    }
+            if (isBackstagePass(item)) {
+                if (shouldQualityIncreaseByTwo(item)) {
+
+                    increaseQuality(item);
+
+                }
+
+                if (shouldQualityIncreaseByThree(item)) {
+
+                    increaseQuality(item);
+
                 }
             }
+
         }
 
         if (isExpired(item)) {
             if (!isBrie(item)) {
                 if (!isBackstagePass(item)) {
-                    if (isQualityDecreasable(item)) {
-                        if (!isSulfuras(item)) {
-                            decreaseQuality(item);
-                        }
+
+                    if (!isSulfuras(item)) {
+                        decreaseQuality(item);
                     }
+
                 } else {
                     decreaseQualityToZero(item);
                 }
             } else {
-                if (isQualityIncreasable(item)) {
-                    increaseQuality(item);
-                }
+
+                increaseQuality(item);
+
             }
         }
     }
@@ -100,7 +99,10 @@ class GildedRose {
     }
 
     private void increaseQuality(Item item) {
-        item.quality = item.quality + NORMAL_QUALITY_CHANGE;
+        if (isQualityIncreasable(item)) {
+            item.quality = item.quality + NORMAL_QUALITY_CHANGE;
+        }
+
     }
 
     private boolean isQualityIncreasable(Item item) {
@@ -108,7 +110,10 @@ class GildedRose {
     }
 
     private void decreaseQuality(Item item) {
-        item.quality = item.quality - NORMAL_QUALITY_CHANGE;
+        if (isQualityDecreasable(item)) {
+            item.quality = item.quality - NORMAL_QUALITY_CHANGE;
+        }
+
     }
 
     private boolean isSulfuras(Item item) {
