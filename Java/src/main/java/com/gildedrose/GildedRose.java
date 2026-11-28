@@ -37,9 +37,7 @@ class GildedRose {
             return;
         }
 
-        if (!isBackstagePass(item)) {
-            decreaseQuality(item);
-        } else {
+        if (isBackstagePass(item)) {
             increaseQuality(item);
             if (isBackstagePass(item)) {
                 if (shouldDoubleQuality(item)) {
@@ -50,14 +48,21 @@ class GildedRose {
                     increaseQuality(item);
                 }
             }
-        }
 
-        if (isExpired(item)) {
-            if (!isBackstagePass(item)) {
-                decreaseQuality(item);
-            } else {
+            if (isExpired(item)) {
                 decreaseQualityToZero(item);
             }
+            return;
+        }
+
+        updateQualityForNormalItems(item);
+    }
+
+    private void updateQualityForNormalItems(Item item) {
+        decreaseQuality(item);
+
+        if (isExpired(item)) {
+            decreaseQuality(item);
         }
     }
 
