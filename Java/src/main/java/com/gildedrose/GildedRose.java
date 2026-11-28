@@ -30,8 +30,15 @@ class GildedRose {
             return;
         }
 
-        if (!isBrie(item)
-                && !isBackstagePass(item)) {
+        if (isBrie(item)) {
+            increaseQuality(item);
+            if (isExpired(item)) {
+                increaseQuality(item);
+            }
+            return;
+        }
+
+        if (!isBrie(item) && !isBackstagePass(item)) {
 
             decreaseQuality(item);
 
@@ -56,19 +63,15 @@ class GildedRose {
         }
 
         if (isExpired(item)) {
-            if (!isBrie(item)) {
-                if (!isBackstagePass(item)) {
 
-                    decreaseQuality(item);
+            if (!isBackstagePass(item)) {
 
-                } else {
-                    decreaseQualityToZero(item);
-                }
+                decreaseQuality(item);
+
             } else {
-
-                increaseQuality(item);
-
+                decreaseQualityToZero(item);
             }
+
         }
     }
 
