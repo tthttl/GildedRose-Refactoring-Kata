@@ -1,5 +1,6 @@
 package com.gildedrose;
 
+import java.util.Arrays;
 import java.util.Map;
 
 class GildedRose {
@@ -23,6 +24,9 @@ class GildedRose {
 
     public void passTimeForItem() {
 
+        Arrays.stream(items).filter(item -> updaterStrategy.containsKey(item.name))
+                .forEach(item -> updaterStrategy.get(item.name).update(item));
+
         for (Item item : items) {
             updateSellIn(item);
             updateQuality(item);
@@ -35,7 +39,6 @@ class GildedRose {
         }
 
         if (isBrie(item)) {
-            updateBrie(item);
             return;
         }
 
@@ -70,7 +73,7 @@ class GildedRose {
     }
 
     private void updateSellIn(Item item) {
-        if (!isSulfuras(item)) {
+        if (!isSulfuras(item) && !isBrie(item)) {
             decreaseSellIn(item);
         }
     }
