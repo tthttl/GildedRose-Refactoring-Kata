@@ -45,8 +45,4 @@ public class BackStagePass implements Updater {
         }
     }
 
-    private boolean isQualityIncreasable(Item item) {
-        return item.quality < MAX_QUALITY;
-    }
-
 }

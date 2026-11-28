@@ -19,4 +19,8 @@ public interface Updater {
         return item.sellIn < MIN_SELL_IN;
     }
 
+    default boolean isQualityIncreasable(Item item) {
+        return item.quality < MAX_QUALITY;
+    }
+
 }

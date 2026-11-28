@@ -16,13 +16,7 @@ public class AgedBrie implements Updater {
     }
 
     private void increaseQuality(Item item) {
-        if (isQualityIncreasable(item)) {
-            item.quality = item.quality + NORMAL_QUALITY_CHANGE_AMOUNT;
-        }
-    }
-
-    private boolean isQualityIncreasable(Item item) {
-        return item.quality < MAX_QUALITY;
+        item.quality = Math.min(MAX_QUALITY, item.quality + NORMAL_QUALITY_CHANGE_AMOUNT);
     }
 
 }
