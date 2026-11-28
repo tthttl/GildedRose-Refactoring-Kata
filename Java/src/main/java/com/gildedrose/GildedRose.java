@@ -26,27 +26,19 @@ class GildedRose {
 
     private void updateQuality(Item item) {
         if (!isBrie(item) && !isBackstagePass(item)) {
-            if (isQualityDecreasable(item)) {
-                if (!isSulfuras(item)) {
-                    decreaseQuality(item);
-                }
+            if (!isSulfuras(item)) {
+                decreaseQuality(item);
             }
+
         } else {
-            if (isQualityIncreasable(item)) {
-                increaseQuality(item);
+            increaseQuality(item);
+            if (isBackstagePass(item)) {
+                if (shouldDoubleQuality(item)) {
+                    increaseQuality(item);
+                }
 
-                if (isBackstagePass(item)) {
-                    if (shouldDoubleQuality(item)) {
-                        if (isQualityIncreasable(item)) {
-                            increaseQuality(item);
-                        }
-                    }
-
-                    if (shouldTripleQuality(item)) {
-                        if (isQualityIncreasable(item)) {
-                            increaseQuality(item);
-                        }
-                    }
+                if (shouldTripleQuality(item)) {
+                    increaseQuality(item);
                 }
             }
         }
@@ -54,18 +46,15 @@ class GildedRose {
         if (isExpired(item)) {
             if (!isBrie(item)) {
                 if (!isBackstagePass(item)) {
-                    if (isQualityDecreasable(item)) {
-                        if (!isSulfuras(item)) {
-                            decreaseQuality(item);
-                        }
+                    if (!isSulfuras(item)) {
+                        decreaseQuality(item);
                     }
+
                 } else {
                     decreaseQualityToZero(item);
                 }
             } else {
-                if (isQualityIncreasable(item)) {
-                    increaseQuality(item);
-                }
+                increaseQuality(item);
             }
         }
     }
@@ -97,15 +86,19 @@ class GildedRose {
     }
 
     private void increaseQuality(Item item) {
-        item.quality = item.quality + NORMAL_QUALITY_CHANGE_AMOUNT;
+        if (isQualityIncreasable(item)) {
+            item.quality = item.quality + NORMAL_QUALITY_CHANGE_AMOUNT;
+        }
     }
 
     private boolean isQualityIncreasable(Item item) {
         return item.quality < MAX_QUALITY;
     }
 
-    private int decreaseQuality(Item item) {
-        return item.quality = item.quality - NORMAL_QUALITY_CHANGE_AMOUNT;
+    private void decreaseQuality(Item item) {
+        if (isQualityDecreasable(item)) {
+            item.quality = item.quality - NORMAL_QUALITY_CHANGE_AMOUNT;
+        }
     }
 
     private boolean isSulfuras(Item item) {
