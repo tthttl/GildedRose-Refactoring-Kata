@@ -5,10 +5,10 @@
 |---|---|---|---|
 | 1 | **Primitive Obsession — Replace Primitive (`int i`) with Object (`Item`)** | Primitive Obsession / Data Clump Indexing | ✅ |
 | 2 | **Extract Variable / Constant** | Hard-to-read expressions & Magic Strings/Numbers | ✅ |
-| 3 | **Replace Temp with Query** | Long Function & Local Variable Clutter |  |
-| 4 | **Remove Negations** | Poor Readability / Double Negatives | |
-| 5 | **Rename Method (`updateQuality` -> `passTimeForItem`)** | Confusing / Incomplete Name |  |
-| 6 | **Extract Method** | Long Method & Low-Level Mutation Details |  |
+| 3 | **Replace Temp with Query** | Long Function & Local Variable Clutter | ✅ |
+| 4 | **Remove Negations** | Poor Readability / Double Negatives | ✅ |
+| 5 | **Rename Method (`updateQuality` -> `passTimeForItem`)** | Confusing / Incomplete Name | ✅ |
+| 6 | **Extract Method** | Long Method & Low-Level Mutation Details | ✅ |
 | 7 | **Pull Up / Move Method (`decreaseSellIn` before `updateQuality`)** | Temporal Coupling & Split Phase |  |
 | 8 | **Consolidate Duplicated Conditionals** | Duplicated Boundary Checks (`< 50`, `> 0`) |  |
 | 9 | **Replace Nested Conditional with Guard Clause (`Sulfuras`)** | Deeply Nested Conditionals / Special Case |  |
