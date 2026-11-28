@@ -99,29 +99,18 @@ class GildedRose {
     }
 
     private void increaseQuality(Item item) {
-        if (isQualityIncreasable(item)) {
-            item.quality = item.quality + NORMAL_QUALITY_CHANGE;
-        }
+        item.quality = Math.min(MAX_QUALITY, item.quality + NORMAL_QUALITY_CHANGE);
 
-    }
-
-    private boolean isQualityIncreasable(Item item) {
-        return item.quality < MAX_QUALITY;
     }
 
     private void decreaseQuality(Item item) {
-        if (isQualityDecreasable(item)) {
-            item.quality = item.quality - NORMAL_QUALITY_CHANGE;
-        }
+
+        item.quality = Math.max(MIN_QUALITY, item.quality - NORMAL_QUALITY_CHANGE);
 
     }
 
     private boolean isSulfuras(Item item) {
         return item.name.equals(SULFURAS);
-    }
-
-    private boolean isQualityDecreasable(Item item) {
-        return item.quality > MIN_QUALITY;
     }
 
     private boolean isBackstagePass(Item item) {
