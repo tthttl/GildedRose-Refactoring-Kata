@@ -3,8 +3,6 @@ package com.gildedrose;
 public interface Updater {
 
     int SELL_IN_CHANGE = 1;
-    int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_2 = 10;
-    int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_3 = 5;
     int MAX_QUALITY = 50;
     int NORMAL_QUALITY_CHANGE = 1;
     int MIN_QUALITY = 0;
