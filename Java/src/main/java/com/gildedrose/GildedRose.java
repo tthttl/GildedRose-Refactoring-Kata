@@ -26,12 +26,14 @@ class GildedRose {
     }
 
     private void updateQuality(Item item) {
+        if (isSulfuras(item)) {
+            return;
+        }
+
         if (!isBrie(item)
                 && !isBackstagePass(item)) {
 
-            if (!isSulfuras(item)) {
-                decreaseQuality(item);
-            }
+            decreaseQuality(item);
 
         } else {
 
@@ -57,9 +59,7 @@ class GildedRose {
             if (!isBrie(item)) {
                 if (!isBackstagePass(item)) {
 
-                    if (!isSulfuras(item)) {
-                        decreaseQuality(item);
-                    }
+                    decreaseQuality(item);
 
                 } else {
                     decreaseQualityToZero(item);
