@@ -4,6 +4,9 @@ public class BackStagePass implements Updater {
 
     private static final int BACKSTAGE_PRICE_TRIPLE_LIMIT = 5;
     private static final int BACKSTAGE_PRICE_DOUBLE_LIMIT = 10;
+    private static final int QUALITY_CHANGE_3 = 3;
+    private static final int QUALITY_CHANGE_2 = 2;
+    private static final int QUALITY_CHANGE_1 = 1;
 
     @Override
     public void update(Item item) {
@@ -38,12 +41,12 @@ public class BackStagePass implements Updater {
 
     private int getQualityChangeAmount(Item item) {
         if (shouldTripleQuality(item)) {
-            return 3;
+            return QUALITY_CHANGE_3;
         }
         if (shouldDoubleQuality(item)) {
-            return 2;
+            return QUALITY_CHANGE_2;
         }
-        return 1;
+        return QUALITY_CHANGE_1;
     }
 
 }
