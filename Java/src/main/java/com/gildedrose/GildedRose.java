@@ -31,46 +31,53 @@ class GildedRose {
         }
 
         if (isBrie(item)) {
-            increaseQuality(item);
-            if (isExpired(item)) {
-                increaseQuality(item);
-            }
+            updateBrie(item);
             return;
         }
 
-        if (!isBrie(item) && !isBackstagePass(item)) {
+        if (isBackstagePass(item)) {
+            updateBackstagePass(item);
+            return;
+        }
 
-            decreaseQuality(item);
+        updateNormalItem(item);
+    }
 
-        } else {
-
+    private void updateBrie(Item item) {
+        increaseQuality(item);
+        if (isExpired(item)) {
             increaseQuality(item);
+        }
+    }
 
-            if (isBackstagePass(item)) {
-                if (shouldQualityIncreaseByTwo(item)) {
+    private void updateBackstagePass(Item item) {
+        increaseQuality(item);
 
-                    increaseQuality(item);
+        if (isBackstagePass(item)) {
+            if (shouldQualityIncreaseByTwo(item)) {
 
-                }
+                increaseQuality(item);
 
-                if (shouldQualityIncreaseByThree(item)) {
-
-                    increaseQuality(item);
-
-                }
             }
 
+            if (shouldQualityIncreaseByThree(item)) {
+
+                increaseQuality(item);
+
+            }
         }
 
         if (isExpired(item)) {
+            decreaseQualityToZero(item);
+        }
+    }
 
-            if (!isBackstagePass(item)) {
+    private void updateNormalItem(Item item) {
+        decreaseQuality(item);
 
-                decreaseQuality(item);
+        if (isExpired(item)) {
 
-            } else {
-                decreaseQualityToZero(item);
-            }
+            decreaseQuality(item);
 
         }
     }
