@@ -1,5 +1,7 @@
 package com.gildedrose;
 
+import java.util.Map;
+
 class GildedRose {
     private static final int SELL_IN_CHANGE = 1;
     private static final int BACKSTAGE_PASS_QUALITY_CHANGE_LIMIT_2 = 10;
@@ -12,6 +14,8 @@ class GildedRose {
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String AGED_BRIE = "Aged Brie";
     Item[] items;
+
+    Map<String, Updater> updaterStrategy = Map.of(SULFURAS, new Sulfuras(), AGED_BRIE, new AgedBrie());
 
     public GildedRose(Item[] items) {
         this.items = items;
